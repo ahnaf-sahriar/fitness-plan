@@ -1025,13 +1025,12 @@ function drawChart(svg,ws){
 }
 
 /* ---------- sheet, toast, rest ---------- */
-/* In the installed app, the phone's back button closes an open pop-up instead of leaving the screen. */
-const IN_CLAUDE=!!(window.claude&&window.claude.use);
+/* The phone's back button or gesture closes an open pop-up instead of leaving the screen. */
 function openSheet(t,html){cancelAnimationFrame(FIG.raf);$('#sh-t').textContent=t;$('#sh-c').innerHTML=html;$('#sheet').scrollTop=0;
-  if(!IN_CLAUDE&&!document.body.classList.contains('sh')){try{history.pushState({sheet:1},'')}catch(e){}}
+  if(!document.body.classList.contains('sh')){try{history.pushState({sheet:1},'')}catch(e){}}
   document.body.classList.add('sh');setTimeout(()=>{const c=$('#sh-x');if(c&&document.body.classList.contains('sh')&&!$('#sh-c input:focus'))c.focus({preventScroll:true})},460)}
 function hideSheet(){document.body.classList.remove('sh');cancelAnimationFrame(FIG.raf);if(pending){pending=false;route(false)}}
-const closeSheet=()=>{if(!document.body.classList.contains('sh'))return;if(!IN_CLAUDE&&history.state&&history.state.sheet){history.back();return}hideSheet()};
+const closeSheet=()=>{if(!document.body.classList.contains('sh'))return;if(history.state&&history.state.sheet){history.back();return}hideSheet()};
 window.addEventListener('popstate',()=>{if(document.body.classList.contains('sh'))hideSheet()});
 let tT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),2200)}
 let rEnd=0,rInt=null;
